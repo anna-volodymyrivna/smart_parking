@@ -8,7 +8,6 @@
 </head>
 <body class="flex justify-center items-center bg-slate-600 m-2">
     <div class="w-full max-w-mobile mx-auto bg-background min-h-screen relative rounded-3xl pb-[100px]">
-        <!-- Шапка сторінки -->
         <header class="bg-secondaryHead w-full rounded-t-3xl p-4 pt-8 flex flex-col gap-4">
             <div class="flex justify-between items-center">
                 <h1 class="text-primaryHead text-3xl font-bold">Статистика</h1>
@@ -18,7 +17,6 @@
                 </div>
             </div>
 
-            <!-- Перемикач періоду -->
             <div class="grid grid-cols-3 gap-1 p-1 bg-primaryHead/20 rounded-xl text-sm font-semibold">
                 <button class="py-1.5 rounded-lg bg-primaryHead text-background shadow-sm">День</button>
                 <button class="py-1.5 rounded-lg text-primaryHead hover:bg-primaryHead/10 transition">Тиждень</button>
@@ -26,9 +24,7 @@
             </div>
         </header>
 
-        <!-- Основний контент -->
         <main class="p-4 flex flex-col gap-4">
-            <!-- 1. Зведені KPI-картки (сітка 2x2) -->
             <section class="grid grid-cols-2 gap-3">
                 <div class="bg-white/70 border border-primaryHead/15 rounded-2xl p-3 flex flex-col gap-1">
                     <span class="text-xs font-medium text-primaryHead/70">Завантаженість</span>
@@ -52,14 +48,12 @@
                 </div>
             </section>
 
-            <!-- 2. Графік завантаженості по годинах -->
             <section class="bg-white/70 border border-primaryHead/15 rounded-2xl p-4 flex flex-col gap-3">
                 <div class="flex justify-between items-center">
                     <h2 class="text-base font-bold text-primaryHead">Завантаженість по годинах</h2>
                     <span class="text-xs text-primaryHead/70">Макс: 6 місць</span>
                 </div>
 
-                <!-- Стовпчаста діаграма -->
                 <div class="h-32 pt-4 flex items-end justify-between gap-2 border-b border-primaryHead/20 pb-1">
                     <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
                         <span class="text-[10px] font-bold text-primaryNav">2</span>
@@ -100,12 +94,9 @@
                     <span>20:00</span>
                 </div>
             </section>
-
-            <!-- 3. Попит по паркомісцях (P1 - P6) -->
             <section class="bg-white/70 border border-primaryHead/15 rounded-2xl p-4 flex flex-col gap-3">
                 <h2 class="text-base font-bold text-primaryHead">Попит по паркомісцях</h2>
                 <div class="flex flex-col gap-2.5 text-xs">
-                    <!-- P1 -->
                     <div class="flex flex-col gap-1">
                         <div class="flex justify-between items-center">
                             <span class="font-bold text-primaryNav">P1 <span class="font-normal text-occupiedSpace">(зайнято 32 хв)</span></span>
@@ -115,7 +106,6 @@
                             <div class="bg-primaryNav h-full rounded-full" style="width: 85%;"></div>
                         </div>
                     </div>
-                    <!-- P2 -->
                     <div class="flex flex-col gap-1">
                         <div class="flex justify-between items-center">
                             <span class="font-bold text-primaryNav">P2 <span class="font-normal text-occupiedSpace">(зайнято 1 год 10 хв)</span></span>
@@ -125,7 +115,6 @@
                             <div class="bg-primaryNav h-full rounded-full" style="width: 80%;"></div>
                         </div>
                     </div>
-                    <!-- P3 -->
                     <div class="flex flex-col gap-1">
                         <div class="flex justify-between items-center">
                             <span class="font-bold text-primaryNav">P3 <span class="font-normal text-availableSpace">(вільно)</span></span>
@@ -135,7 +124,6 @@
                             <div class="bg-secondaryNav h-full rounded-full" style="width: 65%;"></div>
                         </div>
                     </div>
-                    <!-- P4 -->
                     <div class="flex flex-col gap-1">
                         <div class="flex justify-between items-center">
                             <span class="font-bold text-primaryNav">P4 <span class="font-normal text-occupiedSpace">(зайнято 15 хв)</span></span>
@@ -145,7 +133,6 @@
                             <div class="bg-secondaryNav h-full rounded-full" style="width: 60%;"></div>
                         </div>
                     </div>
-                    <!-- P5 -->
                     <div class="flex flex-col gap-1">
                         <div class="flex justify-between items-center">
                             <span class="font-bold text-primaryNav">P5 <span class="font-normal text-availableSpace">(вільно)</span></span>
@@ -155,7 +142,6 @@
                             <div class="bg-availableSpace h-full rounded-full" style="width: 45%;"></div>
                         </div>
                     </div>
-                    <!-- P6 -->
                     <div class="flex flex-col gap-1">
                         <div class="flex justify-between items-center">
                             <span class="font-bold text-primaryNav">P6 <span class="font-normal text-availableSpace">(вільно)</span></span>
@@ -168,7 +154,6 @@
                 </div>
             </section>
 
-            <!-- 4. Журнал останніх подій -->
             <section class="bg-white/70 border border-primaryHead/15 rounded-2xl p-4 flex flex-col gap-3">
                 <h2 class="text-base font-bold text-primaryHead">Останні події</h2>
                 <div class="flex flex-col divide-y divide-primaryHead/10 text-xs">
@@ -216,7 +201,6 @@
             </section>
         </main>
 
-        <!-- Нижня панель навігації (активна вкладка: Статистика) -->
         <nav class="grid grid-cols-3 justify-items-center items-center text-sm bg-secondaryNav w-full h-[83px] fixed bottom-0 left-1/2 -translate-x-1/2 max-w-mobile rounded-b-3xl z-10">
             <a href="./index.html">
                 <div class="text-primaryNav flex flex-col items-center justify-center gap-1">
@@ -234,15 +218,8 @@
                     Статистика
                 </div>
             </a>
-            <button>
-                <div class="text-primaryNav flex flex-col items-center justify-center gap-1">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M15 0.542969L15.7998 4.42871L16.7705 4.98047L20.6865 3.7666L21.2061 3.60547L21.4766 4.07715L23.7178 7.9834L24 8.47461L23.5674 8.83984L20.5898 11.3535V12.4932L23.5869 15.2354L23.9912 15.6045L23.7158 16.0781L21.4746 19.9268L21.2012 20.3965L20.6836 20.2334L16.8242 19.0195L15.7461 19.626L15.002 23.4512L14.8945 24H9.19043L9.07324 23.4668L8.2168 19.5674L7.29395 19.0215L3.38574 20.2344L2.87012 20.3945L2.59766 19.9268L0.356445 16.0781L0.0800781 15.6045L0.485352 15.2344L3.4248 12.5498V11.3486L0.442383 8.7793L0 8.39844L0.310547 7.90332L2.72461 4.05469L3.00293 3.61035L3.50391 3.76758L7.3418 4.97461L8.26855 4.39062L9.07227 0.541016L9.18457 0H14.8887L15 0.542969ZM9.54004 4.9502L9.48145 5.23242L9.2373 5.38672L7.7998 6.29199L7.53418 6.45996L7.23438 6.36523L3.5957 5.2207L1.77051 8.13086L4.54785 10.5234L4.7832 10.7266V13.1494L4.5625 13.3506L1.80566 15.8682L3.49902 18.7764L7.17969 17.6348L7.4668 17.5459L7.72656 17.6982L9.16309 18.5479L9.41797 18.6982L9.48047 18.9873L10.2832 22.6416H13.7754L14.4727 19.0596L14.5332 18.751L14.8066 18.5977L16.416 17.6914L16.6729 17.5469L16.9531 17.6357L20.5732 18.7744L22.2656 15.8672L19.4521 13.2939L19.2314 13.0918V10.7227L19.4727 10.5195L22.2568 8.16699L20.5684 5.22559L16.8926 6.36621L16.6123 6.45312L16.3564 6.30762L14.8613 5.45898L14.5938 5.30664L14.5322 5.00488L13.7812 1.35938H10.2891L9.54004 4.9502ZM12.209 8.07715C14.284 8.18216 15.9343 9.89892 15.9346 12L15.9297 12.2012C15.8247 14.2762 14.1089 15.9264 12.0078 15.9268L11.8057 15.9219C9.7972 15.8203 8.18654 14.2096 8.08496 12.2012L8.08008 12C8.08033 9.83125 9.839 8.07227 12.0078 8.07227L12.209 8.07715ZM12.0078 9.54395C10.6518 9.54395 9.55201 10.644 9.55176 12C9.55201 13.356 10.6518 14.4551 12.0078 14.4551C13.3635 14.4547 14.4626 13.3557 14.4629 12C14.4626 10.6443 13.3635 9.54429 12.0078 9.54395Z"/>
-                    </svg>
-                    Налаштування
-                </div>
-            </button>
         </nav>
     </div>
+    <script src="./js/app.js"></script>
 </body>
 </html>
