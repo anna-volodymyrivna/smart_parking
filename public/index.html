@@ -12,20 +12,20 @@
             <div  class="flex justify-between items-center">
                 <h1 class="text-primaryHead text-4xl font-bold">Парковка</h1>
                 <div class="flex gap-2 items-center">
-                    <div class="rounded-full bg-availableSpace h-3 w-3"></div>
-                    <p class="text-primaryHead">Онлайн</p>
+                    <div id="statusDot" class="rounded-full bg-occupiedSpace h-3 w-3"></div>
+                    <p id="statusText" class="text-primaryHead">Офлайн</p>
                 </div>
             </div>
             <div class="flex justify-between p-2 bg-primaryHead/25 rounded-md">
-                <p class="text-primaryHead text-xl">Вільних місць: <span class="font-bold">3</span></p>
-                <p class="text-primaryHead text-xl">Зайнято: <span class="font-bold">3</span></p>
+                <p class="text-primaryHead text-xl">Вільних місць: <span id="freeCount" class="font-bold">6</span></p>
+                <p class="text-primaryHead text-xl">Зайнято: <span id="occupiedCount" class="font-bold">0</span></p>
             </div>
         </header>
         <main class="w-full grid grid-cols-[2fr_1fr_2fr]">
             <div class="flex flex-col justify-center gap-2">
-                <div class="w-[150px] h-[140px] bg-secondaryNav/25 border-t-8 border-l-8 border-b-8 border-primaryNav p-1">P1</div>
-                <div class="w-[150px] h-[140px] bg-secondaryNav/25 border-t-8 border-l-8 border-b-8 border-primaryNav p-1">P3</div>
-                <div class="w-[150px] h-[140px] bg-secondaryNav/25 border-t-8 border-l-8 border-b-8 border-primaryNav p-1">P5</div>
+                <div id="spot-P1" class="w-[150px] h-[140px] bg-availableSpace/30 border-t-8 border-l-8 border-b-8 border-availableSpace p-1 font-bold text-primaryHead transition-colors">P1</div>
+                <div id="spot-P3" class="w-[150px] h-[140px] bg-availableSpace/30 border-t-8 border-l-8 border-b-8 border-availableSpace p-1 font-bold text-primaryHead transition-colors">P3</div>
+                <div id="spot-P5" class="w-[150px] h-[140px] bg-availableSpace/30 border-t-8 border-l-8 border-b-8 border-availableSpace p-1 font-bold text-primaryHead transition-colors">P5</div>
             </div>
             <div class="bg-primaryHead h-full flex flex-col justify-center items-center gap-5">
                 <div class="bg-background w-1 h-5"></div>
@@ -46,9 +46,9 @@
                 <div class="bg-background w-1 h-5"></div>
             </div>
             <div class="flex flex-col justify-center items-end gap-2">
-                <div class="w-[150px] h-[140px] bg-secondaryNav/25 border-t-8 border-r-8 border-b-8 border-primaryNav flex justify-end p-1">P2</div>
-                <div class="w-[150px] h-[140px] bg-secondaryNav/25 border-t-8 border-r-8 border-b-8 border-primaryNav flex justify-end p-1">P4</div>
-                <div class="w-[150px] h-[140px] bg-secondaryNav/25 border-t-8 border-r-8 border-b-8 border-primaryNav flex justify-end p-1">P6</div>
+                <div id="spot-P2" class="w-[150px] h-[140px] bg-availableSpace/30 border-t-8 border-r-8 border-b-8 border-availableSpace p-1 font-bold text-primaryHead transition-colors">P2</div>
+                <div id="spot-P4" class="w-[150px] h-[140px] bg-availableSpace/30 border-t-8 border-r-8 border-b-8 border-availableSpace p-1 font-bold text-primaryHead transition-colors">P4</div>
+                <div id="spot-P6" class="w-[150px] h-[140px] bg-availableSpace/30 border-t-8 border-r-8 border-b-8 border-availableSpace p-1 font-bold text-primaryHead transition-colors">P6</div>
             </div>
         </main>
         <nav class="grid grid-cols-2 justify-items-center items-center text-sm bg-secondaryNav w-full h-[83px] absolute bottom-0 left-0 rounded-b-3xl">
