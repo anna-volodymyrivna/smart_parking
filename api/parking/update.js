@@ -1,78 +1,45 @@
-const { Redis } = require("@upstash/redis");
+// POST /api/parking/update — плата ESP32 надсилає стан своїх місць
+//   запит:     {"spots":{"P1":true,"P3":false,"P5":false}}
+//   відповідь: {"status":"ok","reserved":["P3"]}   ← які з її місць зараз заброньовані
+//
+// Якщо авто заїхало на заброньоване місце — бронь вважається виконаною і знімається.
 
-const redis = new Redis({
-  url: process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL,
-  token: process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN,
-});
+const { store, SPOTS, cors } = require("../../lib/parking");
 
 module.exports = async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-
+  cors(res, "POST");
   if (req.method === "OPTIONS") return res.status(200).end();
-  if (req.method !== "POST") return res.status(405).json({ error: "Method Not Allowed" });
+  if (req.method !== "POST") return res.status(405).json({ error: "Method Not Allowed. Use POST." });
 
   try {
     const { spots } = req.body || {};
     if (!spots || typeof spots !== "object") {
-      return res.status(400).json({ error: "Невірний формат JSON" });
+      return res.status(400).json({ error: "Невірний формат JSON. Очікується об'єкт spots." });
     }
 
-    const now = Date.now();
+    const partial = {};
+    for (const s of SPOTS) {
+      if (typeof spots[s] === "boolean") partial[s] = spots[s];
+    }
+    const sent = Object.keys(partial);
+    if (!sent.length) return res.status(400).json({ error: "Немає жодного місця P1..P6 у spots." });
 
-    const currentData = (await redis.get("parking_state")) || {
-      spots: { P1: false, P2: false, P3: false, P4: false, P5: false, P6: false },
-      activeSince: {},
-      lastSeen: null,
-    };
+    await store.setSpots(partial, Date.now());
 
-    if (!currentData.activeSince) currentData.activeSince = {};
-
-    const newSessions = [];
-
-    for (const spot of ["P1", "P2", "P3", "P4", "P5", "P6"]) {
-      if (typeof spots[spot] !== "boolean") continue;
-
-      const wasOccupied = Boolean(currentData.spots[spot]);
-      const isOccupied = spots[spot];
-
-      if (!wasOccupied && isOccupied) {
-        currentData.activeSince[spot] = now;
+    const reservations = await store.getReservations(sent);
+    const reserved = [];
+    for (const s of sent) {
+      if (!reservations[s]) continue;
+      if (partial[s]) {
+        await store.deleteReservation(s);   // авто заїхало — бронь виконана
+      } else {
+        reserved.push(s);
       }
-
-      if (wasOccupied && !isOccupied) {
-        const startTime = currentData.activeSince[spot] || now - 60000;
-        const durationMs = Math.max(now - startTime, 60000);
-        newSessions.push({
-          spot,
-          startTime,
-          endTime: now,
-          durationMs,
-        });
-        delete currentData.activeSince[spot];
-      }
-
-      currentData.spots[spot] = isOccupied;
     }
 
-    currentData.lastSeen = now;
-    await redis.set("parking_state", currentData);
-
-    if (newSessions.length > 0) {
-      const history = (await redis.get("parking_history")) || [];
-      const updatedHistory = [...newSessions, ...history].slice(0, 500);
-      await redis.set("parking_history", updatedHistory);
-    }
-    const occupiedCount = Object.values(currentData.spots).filter(Boolean).length;
-    const hourKey = new Date(now).toISOString().slice(0, 13);
-    const hourlyStats = (await redis.get("parking_hourly")) || {};
-    hourlyStats[hourKey] = Math.max(hourlyStats[hourKey] || 0, occupiedCount);
-    await redis.set("parking_hourly", hourlyStats);
-
-    return res.status(200).json({ status: "ok", updated: currentData.spots });
+    return res.status(200).json({ status: "ok", reserved });
   } catch (error) {
-    console.error("Redis update error:", error);
-    return res.status(500).json({ error: "Помилка збереження даних" });
+    console.error("update error:", error);
+    return res.status(500).json({ error: "Помилка збереження даних у базу" });
   }
 };
