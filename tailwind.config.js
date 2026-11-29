@@ -11,6 +11,7 @@ module.exports = {
         secondaryNav: "#5A86CB",
         availableSpace: "#839958",
         occupiedSpace: "#930500",
+        reservedSpace: "#C77D1A",
       },
       spacing: {
         mobile: "393px",

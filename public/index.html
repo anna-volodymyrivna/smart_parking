@@ -20,6 +20,10 @@
                 <p class="text-primaryHead text-xl">Вільних місць: <span id="freeCount" class="font-bold">6</span></p>
                 <p class="text-primaryHead text-xl">Зайнято: <span id="occupiedCount" class="font-bold">0</span></p>
             </div>
+            <div class="flex justify-between items-center text-primaryHead text-sm px-2">
+                <p>Заброньовано: <span id="reservedCount" class="font-bold">0</span></p>
+                <p class="opacity-75">Натисніть на вільне місце, щоб забронювати</p>
+            </div>
         </header>
         <main class="w-full grid grid-cols-[2fr_1fr_2fr]">
             <div class="flex flex-col justify-center gap-2">
@@ -51,6 +55,50 @@
                 <div id="spot-P6" class="w-[150px] h-[140px] bg-availableSpace/30 border-t-8 border-r-8 border-b-8 border-availableSpace p-1 font-bold text-primaryHead transition-colors">P6</div>
             </div>
         </main>
+
+        <!-- Вікно бронювання / скасування -->
+        <div id="resModal" class="hidden absolute inset-0 z-20 bg-black/50 rounded-3xl flex items-center justify-center p-4">
+            <div class="bg-background w-full rounded-2xl p-5 flex flex-col gap-4 shadow-xl">
+                <div class="flex justify-between items-center">
+                    <h2 id="resTitle" class="text-primaryHead text-2xl font-bold">Бронювання</h2>
+                    <button id="resClose" type="button" class="text-primaryHead text-2xl leading-none px-2" aria-label="Закрити">&times;</button>
+                </div>
+
+                <form id="resForm" class="flex flex-col gap-3">
+                    <label class="flex flex-col gap-1 text-primaryHead text-sm font-medium">
+                        Ім'я або номер авто
+                        <input id="resName" type="text" maxlength="30" required class="rounded-lg border border-primaryHead/30 bg-white px-3 py-2 text-base" placeholder="Напр. Олег або ВС1234АА">
+                    </label>
+                    <label class="flex flex-col gap-1 text-primaryHead text-sm font-medium">
+                        На скільки часу
+                        <select id="resMinutes" class="rounded-lg border border-primaryHead/30 bg-white px-3 py-2 text-base">
+                            <option value="15">15 хв</option>
+                            <option value="30" selected>30 хв</option>
+                            <option value="60">1 год</option>
+                            <option value="120">2 год</option>
+                        </select>
+                    </label>
+                    <button type="submit" class="bg-primaryNav text-background font-bold rounded-lg py-2">Забронювати</button>
+                </form>
+
+                <div id="resCancelBox" class="hidden flex flex-col gap-3">
+                    <p id="resCancelInfo" class="text-primaryHead"></p>
+                    <label id="resCodeLabel" class="flex flex-col gap-1 text-primaryHead text-sm font-medium">
+                        Код броні
+                        <input id="resCode" type="text" inputmode="numeric" maxlength="4" class="rounded-lg border border-primaryHead/30 bg-white px-3 py-2 text-base" placeholder="4 цифри">
+                    </label>
+                    <button id="resCancelBtn" type="button" class="bg-occupiedSpace text-background font-bold rounded-lg py-2">Скасувати бронь</button>
+                </div>
+
+                <div id="resDone" class="hidden flex flex-col gap-2 text-primaryHead">
+                    <p id="resDoneText"></p>
+                    <p class="text-sm">Код броні: <span id="resDoneCode" class="font-bold text-2xl tracking-widest"></span></p>
+                    <p class="text-xs opacity-75">Код збережено в цьому браузері. Він потрібен, щоб скасувати бронь з іншого пристрою.</p>
+                </div>
+
+                <p id="resError" class="hidden text-occupiedSpace text-sm font-medium"></p>
+            </div>
+        </div>
         <nav class="grid grid-cols-2 justify-items-center items-center text-sm bg-secondaryNav w-full h-[83px] absolute bottom-0 left-0 rounded-b-3xl">
             <a href="./index.html">
                 <div class="text-background font-bold flex flex-col items-center justify-center gap-1">

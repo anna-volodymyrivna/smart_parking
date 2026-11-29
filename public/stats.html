@@ -7,47 +7,44 @@
     <link rel="stylesheet" href="./css/style.css">
 </head>
 <body class="flex justify-center items-center bg-slate-600 m-2">
-    <div class="w-full max-w-mobile mx-auto bg-background min-h-screen relative rounded-3xl pb-[105px]">
+    <div class="w-full max-w-mobile mx-auto bg-background min-h-screen relative rounded-3xl pb-[100px]">
         <header class="bg-secondaryHead w-full rounded-t-3xl p-4 pt-8 flex flex-col gap-4">
             <div class="flex justify-between items-center">
                 <h1 class="text-primaryHead text-3xl font-bold">Статистика</h1>
                 <div class="flex gap-2 items-center">
-                    <div id="statusDot" class="rounded-full bg-occupiedSpace h-3 w-3"></div>
-                    <p id="statusText" class="text-primaryHead text-sm font-medium">Офлайн</p>
+                    <div class="rounded-full bg-availableSpace h-3 w-3"></div>
+                    <p class="text-primaryHead text-sm font-medium">Онлайн</p>
                 </div>
             </div>
 
-            <div class="grid grid-cols-3 bg-primaryHead/15 p-1 rounded-xl text-center text-sm font-semibold">
-                <button type="button" data-period="day" class="period-btn bg-primaryHead text-background py-1.5 rounded-lg shadow-sm transition">День</button>
-                <button type="button" data-period="week" class="period-btn text-primaryHead py-1.5 rounded-lg hover:bg-primaryHead/10 transition">Тиждень</button>
-                <button type="button" data-period="month" class="period-btn text-primaryHead py-1.5 rounded-lg hover:bg-primaryHead/10 transition">Місяць</button>
+            <div class="grid grid-cols-3 gap-1 p-1 bg-primaryHead/20 rounded-xl text-sm font-semibold">
+                <button class="py-1.5 rounded-lg bg-primaryHead text-background shadow-sm">День</button>
+                <button class="py-1.5 rounded-lg text-primaryHead hover:bg-primaryHead/10 transition">Тиждень</button>
+                <button class="py-1.5 rounded-lg text-primaryHead hover:bg-primaryHead/10 transition">Місяць</button>
             </div>
         </header>
 
         <main class="p-4 flex flex-col gap-4">
             <section class="grid grid-cols-2 gap-3">
-                <div class="bg-white/70 border border-primaryHead/15 rounded-2xl p-3.5 flex flex-col gap-1">
-                    <span class="text-xs text-primaryHead/70 font-medium">Завантаженість</span>
-                    <span id="occupancyPct" class="text-2xl font-bold text-primaryHead">0%</span>
-                    <span class="text-[11px] text-availableSpace font-semibold">Зараз на парковці</span>
+                <div class="bg-white/70 border border-primaryHead/15 rounded-2xl p-3 flex flex-col gap-1">
+                    <span class="text-xs font-medium text-primaryHead/70">Завантаженість</span>
+                    <span class="text-2xl font-bold text-primaryHead">68%</span>
+                    <span class="text-[11px] font-semibold text-availableSpace">+5% до вчора</span>
                 </div>
-
-                <div class="bg-white/70 border border-primaryHead/15 rounded-2xl p-3.5 flex flex-col gap-1">
-                    <span class="text-xs text-primaryHead/70 font-medium">Усього паркувань</span>
-                    <span id="totalCars" class="text-2xl font-bold text-primaryHead">0 авто</span>
-                    <span id="periodLabel" class="text-[11px] text-primaryNav font-semibold">За добу</span>
+                <div class="bg-white/70 border border-primaryHead/15 rounded-2xl p-3 flex flex-col gap-1">
+                    <span class="text-xs font-medium text-primaryHead/70">Усього паркувань</span>
+                    <span class="text-2xl font-bold text-primaryHead">24 авто</span>
+                    <span class="text-[11px] font-medium text-primaryNav">Сьогодні</span>
                 </div>
-
-                <div class="bg-white/70 border border-primaryHead/15 rounded-2xl p-3.5 flex flex-col gap-1">
-                    <span class="text-xs text-primaryHead/70 font-medium">Середній час</span>
-                    <span id="avgDuration" class="text-2xl font-bold text-primaryHead">0 хв</span>
-                    <span class="text-[11px] text-primaryNav font-semibold">На одне авто</span>
+                <div class="bg-white/70 border border-primaryHead/15 rounded-2xl p-3 flex flex-col gap-1">
+                    <span class="text-xs font-medium text-primaryHead/70">Середній час</span>
+                    <span class="text-xl font-bold text-primaryHead">1 год 45 хв</span>
+                    <span class="text-[11px] font-medium text-primaryNav">На одне авто</span>
                 </div>
-
-                <div class="bg-white/70 border border-primaryHead/15 rounded-2xl p-3.5 flex flex-col gap-1">
-                    <span class="text-xs text-primaryHead/70 font-medium">Піковий час</span>
-                    <span id="peakHour" class="text-lg font-bold text-primaryHead leading-8">—</span>
-                    <span id="peakSub" class="text-[11px] text-occupiedSpace font-semibold">0 з 6 зайнято</span>
+                <div class="bg-white/70 border border-primaryHead/15 rounded-2xl p-3 flex flex-col gap-1">
+                    <span class="text-xs font-medium text-primaryHead/70">Піковий час</span>
+                    <span class="text-xl font-bold text-primaryHead">13:00–14:00</span>
+                    <span class="text-[11px] font-semibold text-occupiedSpace">6 з 6 зайнято</span>
                 </div>
             </section>
 
@@ -57,12 +54,154 @@
                     <span class="text-xs text-primaryHead/70">Макс: 6 місць</span>
                 </div>
 
-                <div id="hourlyChart" class="grid grid-cols-7 items-end gap-2 h-36 pt-4 px-1">
+                <div class="h-32 pt-4 flex items-end justify-between gap-2 border-b border-primaryHead/20 pb-1">
+                    <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                        <span class="text-[10px] font-bold text-primaryNav">2</span>
+                        <div class="w-full bg-secondaryNav rounded-t-md" style="height: 33%;"></div>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                        <span class="text-[10px] font-bold text-primaryNav">4</span>
+                        <div class="w-full bg-secondaryNav rounded-t-md" style="height: 66%;"></div>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                        <span class="text-[10px] font-bold text-primaryNav">5</span>
+                        <div class="w-full bg-primaryNav rounded-t-md" style="height: 83%;"></div>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                        <span class="text-[10px] font-bold text-occupiedSpace">6</span>
+                        <div class="w-full bg-occupiedSpace rounded-t-md" style="height: 100%;"></div>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                        <span class="text-[10px] font-bold text-primaryNav">4</span>
+                        <div class="w-full bg-secondaryNav rounded-t-md" style="height: 66%;"></div>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                        <span class="text-[10px] font-bold text-primaryNav">3</span>
+                        <div class="w-full bg-secondaryNav rounded-t-md" style="height: 50%;"></div>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                        <span class="text-[10px] font-bold text-primaryNav">1</span>
+                        <div class="w-full bg-availableSpace rounded-t-md" style="height: 18%;"></div>
+                    </div>
+                </div>
+                <div class="flex justify-between text-[10px] font-semibold text-primaryHead/70 px-1">
+                    <span>08:00</span>
+                    <span>10:00</span>
+                    <span>12:00</span>
+                    <span>14:00</span>
+                    <span>16:00</span>
+                    <span>18:00</span>
+                    <span>20:00</span>
+                </div>
+            </section>
+            <section class="bg-white/70 border border-primaryHead/15 rounded-2xl p-4 flex flex-col gap-3">
+                <h2 class="text-base font-bold text-primaryHead">Попит по паркомісцях</h2>
+                <div class="flex flex-col gap-2.5 text-xs">
+                    <div class="flex flex-col gap-1">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primaryNav">P1 <span class="font-normal text-occupiedSpace">(зайнято 32 хв)</span></span>
+                            <span class="font-bold text-primaryHead">85%</span>
+                        </div>
+                        <div class="w-full h-2 bg-secondaryNav/25 rounded-full overflow-hidden">
+                            <div class="bg-primaryNav h-full rounded-full" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primaryNav">P2 <span class="font-normal text-occupiedSpace">(зайнято 1 год 10 хв)</span></span>
+                            <span class="font-bold text-primaryHead">80%</span>
+                        </div>
+                        <div class="w-full h-2 bg-secondaryNav/25 rounded-full overflow-hidden">
+                            <div class="bg-primaryNav h-full rounded-full" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primaryNav">P3 <span class="font-normal text-availableSpace">(вільно)</span></span>
+                            <span class="font-bold text-primaryHead">65%</span>
+                        </div>
+                        <div class="w-full h-2 bg-secondaryNav/25 rounded-full overflow-hidden">
+                            <div class="bg-secondaryNav h-full rounded-full" style="width: 65%;"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primaryNav">P4 <span class="font-normal text-occupiedSpace">(зайнято 15 хв)</span></span>
+                            <span class="font-bold text-primaryHead">60%</span>
+                        </div>
+                        <div class="w-full h-2 bg-secondaryNav/25 rounded-full overflow-hidden">
+                            <div class="bg-secondaryNav h-full rounded-full" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primaryNav">P5 <span class="font-normal text-availableSpace">(вільно)</span></span>
+                            <span class="font-bold text-primaryHead">45%</span>
+                        </div>
+                        <div class="w-full h-2 bg-secondaryNav/25 rounded-full overflow-hidden">
+                            <div class="bg-availableSpace h-full rounded-full" style="width: 45%;"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primaryNav">P6 <span class="font-normal text-availableSpace">(вільно)</span></span>
+                            <span class="font-bold text-primaryHead">40%</span>
+                        </div>
+                        <div class="w-full h-2 bg-secondaryNav/25 rounded-full overflow-hidden">
+                            <div class="bg-availableSpace h-full rounded-full" style="width: 40%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-white/70 border border-primaryHead/15 rounded-2xl p-4 flex flex-col gap-3">
+                <h2 class="text-base font-bold text-primaryHead">Останні події</h2>
+                <div class="flex flex-col divide-y divide-primaryHead/10 text-xs">
+                    <div class="py-2 flex items-start gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-availableSpace mt-1 shrink-0"></span>
+                        <div class="flex-1">
+                            <p class="text-primaryHead font-medium">Місце <span class="font-bold">P3</span> звільнилося</p>
+                            <p class="text-[11px] text-primaryHead/60">Стоянка тривала 50 хв</p>
+                        </div>
+                        <span class="text-[11px] font-semibold text-primaryNav">14:12</span>
+                    </div>
+                    <div class="py-2 flex items-start gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-occupiedSpace mt-1 shrink-0"></span>
+                        <div class="flex-1">
+                            <p class="text-primaryHead font-medium">Місце <span class="font-bold">P4</span> зайнято</p>
+                            <p class="text-[11px] text-primaryHead/60">Активна сесія</p>
+                        </div>
+                        <span class="text-[11px] font-semibold text-primaryNav">14:05</span>
+                    </div>
+                    <div class="py-2 flex items-start gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-occupiedSpace mt-1 shrink-0"></span>
+                        <div class="flex-1">
+                            <p class="text-primaryHead font-medium">Місце <span class="font-bold">P1</span> зайнято</p>
+                            <p class="text-[11px] text-primaryHead/60">Активна сесія</p>
+                        </div>
+                        <span class="text-[11px] font-semibold text-primaryNav">13:48</span>
+                    </div>
+                    <div class="py-2 flex items-start gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-availableSpace mt-1 shrink-0"></span>
+                        <div class="flex-1">
+                            <p class="text-primaryHead font-medium">Місце <span class="font-bold">P5</span> звільнилося</p>
+                            <p class="text-[11px] text-primaryHead/60">Стоянка тривала 2 год 10 хв</p>
+                        </div>
+                        <span class="text-[11px] font-semibold text-primaryNav">13:20</span>
+                    </div>
+                    <div class="pt-2 flex items-start gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-occupiedSpace mt-1 shrink-0"></span>
+                        <div class="flex-1">
+                            <p class="text-primaryHead font-medium">Місце <span class="font-bold">P2</span> зайнято</p>
+                            <p class="text-[11px] text-primaryHead/60">Активна сесія</p>
+                        </div>
+                        <span class="text-[11px] font-semibold text-primaryNav">13:10</span>
+                    </div>
                 </div>
             </section>
         </main>
 
-        <nav class="grid grid-cols-2 justify-items-center items-center text-sm bg-secondaryNav w-full h-[83px] fixed bottom-0 left-1/2 -translate-x-1/2 max-w-mobile rounded-b-3xl z-10">
+        <nav class="grid grid-cols-2 justify-items-center items-center text-sm bg-secondaryNav w-full h-[83px] absolute bottom-0 left-0 rounded-b-3xl">
             <a href="./index.html">
                 <div class="text-primaryNav flex flex-col items-center justify-center gap-1">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -81,7 +220,6 @@
             </a>
         </nav>
     </div>
-
-    <script src="./js/stats.js"></script>
+    <script src="./js/app.js"></script>
 </body>
 </html>
