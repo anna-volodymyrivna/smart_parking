@@ -4,9 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-  "build:css": "npx tailwindcss -i ./public/css/input.css -o ./public/css/style.css --minify",
-  "watch:css": "npx tailwindcss -i ./public/css/input.css -o ./public/css/style.css --watch",
-  "start": "node server/server.js"
+    "build": "npm run build:css",
+    "build:css": "npx tailwindcss -i ./public/css/input.css -o ./public/css/style.css --minify",
+    "watch:css": "npx tailwindcss -i ./public/css/input.css -o ./public/css/style.css --watch",
+    "start": "node server/server.js"
   },
   "keywords": [],
   "author": "",
