@@ -1,14 +1,7 @@
-const { Redis } = require("@upstash/redis");
-
-const redis = new Redis({
-  url: process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL,
-  token: process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN,
-});
+const { store, SPOTS, cors } = require("../../lib/parking");
 
 module.exports = async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-
+  cors(res, "GET");
   if (req.method === "OPTIONS") return res.status(200).end();
 
   try {
@@ -22,50 +15,57 @@ module.exports = async function handler(req, res) {
     };
     const cutoff = now - (periodMsMap[period] || periodMsMap.day);
 
-    const currentData = (await redis.get("parking_state")) || {
-      spots: { P1: false, P2: false, P3: false, P4: false, P5: false, P6: false },
-      activeSince: {},
-      lastSeen: null,
-    };
-    const history = (await redis.get("parking_history")) || [];
-    const hourlyStats = (await redis.get("parking_hourly")) || {};
+    const { state, activeSince, history, hourlyStats } = await store.getStatsData();
 
-    const isOnline = currentData.lastSeen !== null && now - currentData.lastSeen < 60000;
+    const isOnline = state.lastSeen !== null && now - state.lastSeen < 60000;
 
     const periodSessions = history.filter((s) => s.endTime >= cutoff);
 
-    const activeSpots = Object.entries(currentData.spots).filter(([, occ]) => occ);
+    const activeSpots = SPOTS.filter((s) => state.spots[s]);
     const totalCars = periodSessions.length + activeSpots.length;
 
     let totalDurationMs = periodSessions.reduce((acc, s) => acc + s.durationMs, 0);
-    for (const [spot] of activeSpots) {
-      const start = currentData.activeSince?.[spot] || now;
+    for (const spot of activeSpots) {
+      const start = activeSince[spot] || now;
       totalDurationMs += Math.max(now - start, 60000);
     }
     const avgDurationMin = totalCars > 0 ? Math.round(totalDurationMs / totalCars / 60000) : 0;
 
-    const currentOccupancyPct = Math.round((activeSpots.length / 6) * 100);
+    const occupancyPct = Math.round((activeSpots.length / SPOTS.length) * 100);
 
     const targetHours = [8, 10, 12, 14, 16, 18, 20];
     const kyivOffsetMs = 2 * 60 * 60 * 1000;
-    const todayPrefix = new Date(now + kyivOffsetMs).toISOString().slice(0, 10);
 
     let peakHour = "—";
     let peakCount = 0;
 
-    const chart = targetHours.map((h) => {
-      const utcHour = (h - 2 + 24) % 24;
-      const key = `${todayPrefix}T${String(utcHour).padStart(2, "0")}`;
-      const count = hourlyStats[key] || 0;
+    for (const [isoHourKey, count] of Object.entries(hourlyStats)) {
+      const hourTimestamp = Date.parse(`${isoHourKey}:00:00Z`);
+      if (Number.isNaN(hourTimestamp) || hourTimestamp < cutoff) continue;
 
       if (count > peakCount) {
         peakCount = count;
-        peakHour = `${String(h).padStart(2, "0")}:00–${String(h + 1).padStart(2, "0")}:00`;
+        const kyivHour = new Date(hourTimestamp + kyivOffsetMs).getUTCHours();
+        peakHour = `${String(kyivHour).padStart(2, "0")}:00–${String((kyivHour + 1) % 24).padStart(2, "0")}:00`;
+      }
+    }
+
+    const chart = targetHours.map((h) => {
+      let maxInSlot = 0;
+
+      for (const [isoHourKey, count] of Object.entries(hourlyStats)) {
+        const hourTimestamp = Date.parse(`${isoHourKey}:00:00Z`);
+        if (Number.isNaN(hourTimestamp) || hourTimestamp < cutoff) continue;
+
+        const kyivHour = new Date(hourTimestamp + kyivOffsetMs).getUTCHours();
+        if (kyivHour === h || kyivHour === (h + 1) % 24) {
+          maxInSlot = Math.max(maxInSlot, count);
+        }
       }
 
       return {
         label: `${String(h).padStart(2, "0")}:00`,
-        count,
+        count: maxInSlot,
       };
     });
 
@@ -73,11 +73,14 @@ module.exports = async function handler(req, res) {
       peakCount = activeSpots.length;
       const curH = new Date(now + kyivOffsetMs).getUTCHours();
       peakHour = `${String(curH).padStart(2, "0")}:00–${String((curH + 1) % 24).padStart(2, "0")}:00`;
+
+      const slotIndex = targetHours.findIndex((h) => curH === h || curH === (h + 1) % 24);
+      if (slotIndex !== -1) chart[slotIndex].count = activeSpots.length;
     }
 
     return res.status(200).json({
       isOnline,
-      occupancyPct: currentOccupancyPct,
+      occupancyPct,
       totalCars,
       avgDurationMin,
       peakHour,
