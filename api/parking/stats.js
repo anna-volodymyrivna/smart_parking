@@ -1,14 +1,7 @@
-const { Redis } = require("@upstash/redis");
-
-const redis = new Redis({
-  url: process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL,
-  token: process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN,
-});
+const { store, SPOTS, cors } = require("../../lib/parking");
 
 module.exports = async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-
+  cors(res, "GET");
   if (req.method === "OPTIONS") return res.status(200).end();
 
   try {
@@ -22,29 +15,23 @@ module.exports = async function handler(req, res) {
     };
     const cutoff = now - (periodMsMap[period] || periodMsMap.day);
 
-    const currentData = (await redis.get("parking_state")) || {
-      spots: { P1: false, P2: false, P3: false, P4: false, P5: false, P6: false },
-      activeSince: {},
-      lastSeen: null,
-    };
-    const history = (await redis.get("parking_history")) || [];
-    const hourlyStats = (await redis.get("parking_hourly")) || {};
+    const { state, activeSince, history, hourlyStats } = await store.getStatsData();
 
-    const isOnline = currentData.lastSeen !== null && now - currentData.lastSeen < 60000;
+    const isOnline = state.lastSeen !== null && now - state.lastSeen < 60000;
 
     const periodSessions = history.filter((s) => s.endTime >= cutoff);
 
-    const activeSpots = Object.entries(currentData.spots).filter(([, occ]) => occ);
+    const activeSpots = SPOTS.filter((s) => state.spots[s]);
     const totalCars = periodSessions.length + activeSpots.length;
 
     let totalDurationMs = periodSessions.reduce((acc, s) => acc + s.durationMs, 0);
-    for (const [spot] of activeSpots) {
-      const start = currentData.activeSince?.[spot] || now;
+    for (const spot of activeSpots) {
+      const start = activeSince[spot] || now;
       totalDurationMs += Math.max(now - start, 60000);
     }
     const avgDurationMin = totalCars > 0 ? Math.round(totalDurationMs / totalCars / 60000) : 0;
 
-    const currentOccupancyPct = Math.round((activeSpots.length / 6) * 100);
+    const occupancyPct = Math.round((activeSpots.length / SPOTS.length) * 100);
 
     const targetHours = [8, 10, 12, 14, 16, 18, 20];
     const kyivOffsetMs = 2 * 60 * 60 * 1000;
@@ -77,7 +64,7 @@ module.exports = async function handler(req, res) {
 
     return res.status(200).json({
       isOnline,
-      occupancyPct: currentOccupancyPct,
+      occupancyPct,
       totalCars,
       avgDurationMin,
       peakHour,
