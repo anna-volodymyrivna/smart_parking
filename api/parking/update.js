@@ -1,9 +1,3 @@
-// POST /api/parking/update — плата ESP32 надсилає стан своїх місць
-//   запит:     {"spots":{"P1":true,"P3":false,"P5":false}}
-//   відповідь: {"status":"ok","reserved":["P3"]}   ← які з її місць зараз заброньовані
-//
-// Якщо авто заїхало на заброньоване місце — бронь вважається виконаною і знімається.
-
 const { store, SPOTS, cors } = require("../../lib/parking");
 
 module.exports = async function handler(req, res) {
@@ -31,7 +25,7 @@ module.exports = async function handler(req, res) {
     for (const s of sent) {
       if (!reservations[s]) continue;
       if (partial[s]) {
-        await store.deleteReservation(s);   // авто заїхало — бронь виконана
+        await store.deleteReservation(s);
       } else {
         reserved.push(s);
       }

@@ -1,7 +1,3 @@
-// GET /api/parking/status — стан парковки для сайту
-//   {"spots":{"P1":false,...},"reservations":{"P3":{"name":"Олег","until":1764432000000},...},
-//    "freeCount":4,"occupiedCount":1,"reservedCount":1,"isOnline":true}
-
 const { cors, buildStatus } = require("../../lib/parking");
 
 module.exports = async function handler(req, res) {

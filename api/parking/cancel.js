@@ -1,6 +1,3 @@
-// POST /api/parking/cancel — скасувати свою бронь
-//   запит: {"spot":"P3","code":"4821"}
-
 const { store, SPOTS, cors } = require("../../lib/parking");
 
 module.exports = async function handler(req, res) {
