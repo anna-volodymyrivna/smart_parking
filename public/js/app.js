@@ -1,7 +1,5 @@
-// Карта парковки: стан місць + бронювання
-
-const POLL_MS = 5000; // раз на 5 с (кожен запит рахується в безкоштовних лімітах Vercel/Upstash)
-const MY_KEY = "myReservations"; // { P3: { code, until, name } } — мої броні в цьому браузері
+const POLL_MS = 5000;
+const MY_KEY = "myReservations";
 
 const STATE_CLASSES = [
   "bg-availableSpace/30", "border-availableSpace",
@@ -14,7 +12,6 @@ const STATE_CLASSES = [
 let lastData = null;
 let currentSpot = null;
 
-// ---------- мої броні (localStorage) ----------
 function loadMine() {
   try { return JSON.parse(localStorage.getItem(MY_KEY)) || {}; } catch { return {}; }
 }
@@ -26,7 +23,6 @@ function timeHHMM(ms) {
   return new Date(ms).toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" });
 }
 
-// ---------- відмальовування ----------
 function renderSpot(spotId, isOccupied, reservation, mine) {
   const el = document.getElementById(`spot-${spotId}`);
   if (!el) return;
@@ -43,7 +39,6 @@ function renderSpot(spotId, isOccupied, reservation, mine) {
     el.classList.add("bg-availableSpace/30", "border-availableSpace");
   }
 
-  // вміст: назва місця + підпис (через textContent — ім'я з сервера не вставляється як HTML)
   el.textContent = "";
   const title = document.createElement("div");
   title.textContent = spotId;
@@ -81,7 +76,6 @@ async function fetchParkingStatus() {
       statusText.textContent = "Офлайн";
     }
 
-    // прибрати з «моїх» броні, яких на сервері вже немає (минули, скасовані, авто заїхало)
     const mine = loadMine();
     const reservations = data.reservations || {};
     for (const spot of Object.keys(mine)) {
@@ -97,7 +91,6 @@ async function fetchParkingStatus() {
   }
 }
 
-// ---------- вікно бронювання ----------
 const $ = (id) => document.getElementById(id);
 
 function showError(msg) {
@@ -124,7 +117,7 @@ function openModal(spot) {
     $("resTitle").textContent = `Бронь ${spot}`;
     $("resCancelInfo").textContent = `Заброньовано на «${reservation.name}» до ${timeHHMM(reservation.until)}.`;
     $("resCode").value = mine ? mine.code : "";
-    $("resCodeLabel").classList.toggle("hidden", !!mine);   // свій код уже знаємо
+    $("resCodeLabel").classList.toggle("hidden", !!mine); 
     $("resCancelBox").classList.remove("hidden");
   } else {
     $("resTitle").textContent = `Бронювання ${spot}`;

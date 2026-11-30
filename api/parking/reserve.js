@@ -1,8 +1,3 @@
-// POST /api/parking/reserve — забронювати місце
-//   запит:     {"spot":"P3","name":"Олег","minutes":30}
-//   відповідь: {"status":"ok","spot":"P3","code":"4821","until":1764432000000}
-// code — секретний код, потрібен, щоб скасувати бронь (сайт зберігає його в браузері)
-
 const crypto = require("crypto");
 const {
   store, SPOTS, cors,
