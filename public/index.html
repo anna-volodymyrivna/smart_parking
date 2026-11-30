@@ -55,6 +55,12 @@
             </div>
         </main>
 
+        <!-- Шлагбауми: кнопки поверх нижньої частини карти, над навігацією (нічого не зсувають) -->
+        <div id="barrierBar" class="absolute left-0 bottom-[83px] w-full px-4 pb-2 grid grid-cols-2 gap-3 z-10">
+            <button id="openEntryBtn" type="button" class="bg-primaryNav text-background font-bold rounded-lg py-2.5 text-sm shadow-md disabled:opacity-60">Відкрити в'їзд</button>
+            <button id="openExitBtn" type="button" class="bg-primaryNav text-background font-bold rounded-lg py-2.5 text-sm shadow-md disabled:opacity-60">Відкрити виїзд</button>
+        </div>
+
         <div id="resModal" class="hidden absolute inset-0 z-20 bg-black/50 rounded-3xl flex items-center justify-center p-4">
             <div class="bg-background w-full rounded-2xl p-5 flex flex-col gap-4 shadow-xl">
                 <div class="flex justify-between items-center">
@@ -97,6 +103,54 @@
                 <p id="resError" class="hidden text-occupiedSpace text-sm font-medium"></p>
             </div>
         </div>
+        <!-- Вікно оплати виїзду -->
+        <div id="payModal" class="hidden absolute inset-0 z-20 bg-black/50 rounded-3xl flex items-center justify-center p-4">
+            <div class="bg-background w-full rounded-2xl p-5 flex flex-col gap-4 shadow-xl">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-primaryHead text-2xl font-bold">Оплата виїзду</h2>
+                    <button id="payClose" type="button" class="text-primaryHead text-2xl leading-none px-2" aria-label="Закрити">&times;</button>
+                </div>
+
+                <div id="payStep" class="flex flex-col gap-3">
+                    <p class="text-primaryHead">Сума до сплати: <span id="payAmount" class="font-bold"></span></p>
+
+                    <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Спосіб оплати">
+                        <button type="button" data-method="card" class="pay-method rounded-lg border border-primaryHead/30 bg-white px-2 py-3 text-primaryHead text-sm font-semibold">Банківська картка</button>
+                        <button type="button" data-method="wallet" class="pay-method rounded-lg border border-primaryHead/30 bg-white px-2 py-3 text-primaryHead text-sm font-semibold">Apple Pay / Google Pay</button>
+                    </div>
+
+                    <div id="cardFields" class="hidden flex flex-col gap-3">
+                        <label class="flex flex-col gap-1 text-primaryHead text-sm font-medium">
+                            Номер картки
+                            <input id="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="19" class="rounded-lg border border-primaryHead/30 bg-white px-3 py-2 text-base tracking-wider" placeholder="0000 0000 0000 0000">
+                        </label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="flex flex-col gap-1 text-primaryHead text-sm font-medium">
+                                Термін дії
+                                <input id="cardExp" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" class="rounded-lg border border-primaryHead/30 bg-white px-3 py-2 text-base" placeholder="ММ/РР">
+                            </label>
+                            <label class="flex flex-col gap-1 text-primaryHead text-sm font-medium">
+                                CVV
+                                <input id="cardCvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="3" class="rounded-lg border border-primaryHead/30 bg-white px-3 py-2 text-base" placeholder="•••">
+                            </label>
+                        </div>
+                    </div>
+
+                    <button id="payBtn" type="button" class="bg-primaryNav text-background font-bold rounded-lg py-2 disabled:opacity-50" disabled>Оплатити</button>
+                    <p class="text-xs text-primaryHead/70">Демо-оплата: гроші не списуються, дані картки нікуди не надсилаються.</p>
+                </div>
+
+                <div id="payProcessing" class="hidden text-primaryHead text-center py-6">Обробка платежу…</div>
+
+                <div id="payDone" class="hidden flex flex-col gap-2 text-primaryHead text-center py-4">
+                    <p class="text-xl font-bold text-availableSpace">Оплачено</p>
+                    <p>Шлагбаум виїзду відкривається. Гарної дороги!</p>
+                </div>
+
+                <p id="payError" class="hidden text-occupiedSpace text-sm font-medium"></p>
+            </div>
+        </div>
+
         <nav class="grid grid-cols-2 justify-items-center items-center text-sm bg-secondaryNav w-full h-[83px] absolute bottom-0 left-0 rounded-b-3xl">
             <a href="./index.html">
                 <div class="text-background font-bold flex flex-col items-center justify-center gap-1">
@@ -117,5 +171,6 @@
         </nav>
     </div>
     <script src="./js/app.js"></script>
+    <script src="./js/barrier.js"></script>
 </body>
 </html>

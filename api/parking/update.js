@@ -31,7 +31,9 @@ module.exports = async function handler(req, res) {
       }
     }
 
-    return res.status(200).json({ status: "ok", reserved });
+    // updated — стан усіх 6 місць: S3 показує місця WROOM на дисплеї, якщо дріт між платами відійшов
+    const { spots: updated } = await store.getState();
+    return res.status(200).json({ status: "ok", reserved, updated });
   } catch (error) {
     console.error("update error:", error);
     return res.status(500).json({ error: "Помилка збереження даних у базу" });
